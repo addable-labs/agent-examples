@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": ["Bash(npm test)", "Bash(git status)", "Bash(git diff *)"],
+    "deny": ["Edit(migrations/**)", "Read(./.env)"]
+  },
+  "sandbox": { "enabled": true, "autoAllowBashIfSandboxed": false },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dangerous.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

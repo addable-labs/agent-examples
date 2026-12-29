@@ -1,0 +1,5 @@
+{
+  "chat.agent.sandbox.enabled": "on",
+  "chat.agent.sandbox.network.allowNetwork": false,
+  "chat.tools.edits.autoApprove": { "**/*": true, "**/migrations/**": false, "**/.env": false }
+}

@@ -1,0 +1,5 @@
+node_modules/
+*.db
+.env
+.claude/settings.local.json
+nightly.log

@@ -1,0 +1,1 @@
+- Also run `npm run test:web` before you say you are done.

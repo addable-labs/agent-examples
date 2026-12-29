@@ -1,0 +1,21 @@
+name: Daily summary
+on:
+  schedule:
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "Summarise yesterday's commits in ten lines"
+          claude_args: |
+            --allowedTools "mcp__github__list_commits"

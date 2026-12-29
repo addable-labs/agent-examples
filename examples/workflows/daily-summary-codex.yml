@@ -1,0 +1,22 @@
+name: Daily summary
+on:
+  schedule:
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: "Summarise yesterday's commits in ten lines"
+          sandbox: read-only
+          output-file: summary.md
+      - run: cat summary.md
