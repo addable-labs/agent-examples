@@ -6,8 +6,10 @@ them:
 - Claude Code: [`examples/mcp/.mcp.json`](../examples/mcp/.mcp.json)
 - Codex: [`examples/mcp/codex-config.toml`](../examples/mcp/codex-config.toml)
 
-They are in a folder of their own, so nothing connects until you copy one. You need
-a GitHub token that may only read issues in one repository.
+They are in a folder of their own, so nothing connects until you copy one: the first
+to the top folder of your practice repository, the second to the end of
+`~/.codex/config.toml`. You need a GitHub token that may only read issues in one
+repository, in an environment variable called `GITHUB_PAT`.
 [The article](https://addablelabs.se/blog/mcp-reaching-your-systems/) goes through it step by step.
 
 Use a private practice repository. These three made-up issues fit this app:

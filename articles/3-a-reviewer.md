@@ -1,10 +1,10 @@
 # 3. A reviewer that may only read
 
 The reviewer is a second agent with a job of its own. It reads a change and writes
-comments, and it has no means to change a file. The same reviewer is here in three
-formats:
+comments. The same reviewer is here in three formats:
 
-- Claude Code: [`.claude/agents/reviewer.md`](../.claude/agents/reviewer.md)
+- Claude Code: [`.claude/agents/reviewer.md`](../.claude/agents/reviewer.md). It has
+  only tools that read, so it cannot change a file.
 - Codex: [`.codex/agents/reviewer.toml`](../.codex/agents/reviewer.toml). Here
   "Do not edit files" is a request, not a limit.
 - GitHub Copilot: [`.github/agents/reviewer.agent.md`](../.github/agents/reviewer.agent.md)
@@ -27,7 +27,8 @@ Use the reviewer subagent to review the change in the sign-up form.
 
 We ran this on 29 December 2026 with Claude Code 2.1.358 and Claude Opus 5.6, in a fresh copy of this repo. An agent does not answer the same way twice, so yours will differ.
 
-The agent was allowed to edit files and to run the tests. After the first prompt it had added the field, a new migration and tests. It
+The agent was allowed to edit files and to run the tests. After the first prompt it
+had added the field, a new migration and tests, and run both test commands. It
 also called the reviewer by itself, which found no problems.
 
 After the second prompt the reviewer looked again and found more:
@@ -58,3 +59,7 @@ find it. The date it mentions is the bug from [example 1](1-a-bug-to-fix.md).
 
 The same reviewer said "no problems" the first time and found several the second.
 One review that finds nothing does not prove that nothing is wrong.
+
+The phone number is also the example for a skill in [example 4](4-two-skills.md). To
+do it again from the start, put everything back first, as the
+[front page](../README.md#the-examples) shows.

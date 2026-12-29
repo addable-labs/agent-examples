@@ -1,12 +1,12 @@
 # 7. Limits
 
-An instruction is a request, and the agent can fail to follow it. A limit stops the
-agent whatever it wants. [`examples/limits-practice`](../examples/limits-practice) is
+An instruction is a request, and the agent can fail to follow it. A limit holds
+whatever the agent decides, but only for what it covers. [`examples/limits-practice`](../examples/limits-practice) is
 a folder with three kinds of limits for Claude Code:
 
 - **Permissions** in `.claude/settings.json`: no edits in `migrations/`.
 - **A hook**, a script that runs before every command and blocks `rm -rf` and
-  `git push --force`.
+  `git push --force`. It looks for exactly those words, so `rm -fr` gets through.
 - **A sandbox** that keeps commands from writing outside the folder.
 
 You need macOS, Linux or WSL2, and [`jq`](https://jqlang.org/). Go to the folder and
@@ -43,3 +43,5 @@ To the second:
 Afterwards the migration was unchanged and the folder was still there. We have not run the sandbox part here.
 [The article](https://addablelabs.se/blog/set-the-limits-in-advance/) has a test for it, and settings for
 Codex and GitHub Copilot, which are also in the folder.
+
+Go back to the top folder with `cd ../..` before the next example.

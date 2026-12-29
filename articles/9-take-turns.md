@@ -22,6 +22,8 @@ This is what it printed for us on a Mac:
 19:46:05 agent 2 is done, tests passed
 ```
 
+Which agent gets the lock first can vary.
+
 To use it with real agents, tell each one to run its tests like this:
 
 ```sh

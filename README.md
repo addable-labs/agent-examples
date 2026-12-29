@@ -6,7 +6,7 @@ reading about them.
 
 ## Start
 
-You need [Node](https://nodejs.org/) 22.13 or later and a coding agent, such as
+You need [Node](https://nodejs.org/) 22.18 or later and a coding agent, such as
 Claude Code, Codex or GitHub Copilot.
 
 ```sh
@@ -16,10 +16,12 @@ npm test
 npm start
 ```
 
-`npm start` opens the app at http://localhost:3000. There is nothing else to
-install.
+`npm start` starts the app: open http://localhost:3000 in your browser, and stop
+it with Ctrl+C when you have seen it. The app uses no packages, so there is nothing
+else to install.
 
-Now start your agent in the folder and give it this task:
+Then start your agent in the same folder, for example by typing `claude`, and give
+it this task:
 
 ```text
 The date field accepts 31 February. Fix it and add a test.
@@ -42,8 +44,16 @@ shows what our agent did with it.
 | [8. Tests first, an agent only if they fail](articles/8-tests-first.md) | Not published yet | `examples/nightly-check.sh` |
 | [9. Two agents that take turns](articles/9-take-turns.md) | Not published yet | `examples/take-turns.sh` |
 
-Each example has the prompt to give, and says whether we have run it and what
-came out.
+Each page says what to type, whether we have run it and what came out.
+
+To start over between two examples, put everything back as it was. This deletes
+all your changes in the folder:
+
+```sh
+git checkout .
+git clean -fd
+rm -f app.db
+```
 
 Two more articles use [Gaimer](https://github.com/addable-labs/gaimer), a larger
 open-source app of ours, because a small app like this one fills very little of

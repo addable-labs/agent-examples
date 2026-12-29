@@ -20,4 +20,5 @@ Which tests must you run after a change in the web folder, and may you edit an o
 The answer should name `npm test` and `npm run test:web`, and say no to the second
 question. We have not recorded an answer of our own to this one. In
 [example 3](3-a-reviewer.md) our agent followed both rules without being
-reminded: it ran both test commands and added a new migration.
+reminded: it ran both test commands and added a new migration instead of
+editing an old one.

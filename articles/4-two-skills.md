@@ -16,7 +16,7 @@ Make a release.
 ```
 
 We ran this on 29 December 2026 with Claude Code 2.1.358 and Claude Opus 5.6, in a fresh copy of this repo. An agent does not answer the same way twice, so yours will differ. The agent chose the skill by itself, ran the script, corrected the version, ran
-the tests and stopped before the tag:
+the tests and asked before it made the tag, the name in git that marks the release:
 
 > **1.4.0** is ready to release, but I haven't committed or tagged anything yet.
 >

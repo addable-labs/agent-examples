@@ -31,4 +31,4 @@ We ran this on 29 December 2026 with Claude Code 2.1.358 and Claude Opus 5.6, in
 The agent was allowed to edit files and to run the tests. It changed two files, `src/dates.js` and `test/dates.test.js`, and the run cost
 about $0.20 at list price.
 
-To try again, put the files back with `git checkout .`
+Before you go on, put the files back with `git checkout .`
