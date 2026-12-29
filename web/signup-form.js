@@ -8,6 +8,6 @@ export function readForm(data) {
 }
 
 export function messageFor(result) {
-  if (result.errors) return "Some fields are wrong.";
+  if (result.errors) return Object.values(result.errors).join("\n");
   return "Thank you, you are signed up.";
 }

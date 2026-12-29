@@ -10,8 +10,8 @@ test("spaces around the answers are removed", () => {
   assert.deepEqual(readForm(data), { name: "Ada", email: "ada@example.com", birthDate: "1990-12-10" });
 });
 
-test("a form with errors gets a message", () => {
-  assert.equal(messageFor({ errors: { name: "Enter your name." } }), "Some fields are wrong.");
+test("every error gets a line of its own", () => {
+  assert.equal(messageFor({ errors: { name: "Enter your name.", email: "Enter an email address." } }), "Enter your name.\nEnter an email address.");
 });
 
 test("a finished sign-up gets a thank you", () => {
